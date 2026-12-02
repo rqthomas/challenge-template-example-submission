@@ -189,7 +189,7 @@ Weather data: NOAA NWS NCEP GEFS (forecast and analysis), processed by dynamical
 
 ## What the challenge needs from you
 
-1. **Forecast files** (`.csv` or `.csv.gz`) in the folder named in `challenge-model.yaml`
+1. **Forecast files** (`.csv`, `.csv.gz` or `.parquet`) in the folder named in `challenge-model.yaml`
    (`forecasts/`). **The file name does not matter**: the challenge identifies a
    forecast by its `model_id` and `reference_datetime` columns, and the model id must
    be one listed in `challenge-model.yaml`. A file can hold several variables and
@@ -254,7 +254,7 @@ git commit -m "Forecast for 2026-11-20"
 git push
 ```
 
-- **Any tool will do.** The only requirement is a `.csv` or `.csv.gz` file in `forecasts/`, in
+- **Any tool will do.** The only requirement is a `.csv`, `.csv.gz` or `.parquet` file in `forecasts/`, in
   the format described above. If a model of your own makes it, save it there and `git add` it.
 - **Add new files; never edit one the challenge has read.** A file is read the first time
   it is seen, and later changes to it are ignored, so a corrected forecast needs a new
@@ -300,8 +300,10 @@ as each reference date is made in only one place.
 
 ## Things to know
 
-- A file is read **the first time it is seen**; editing it later has no effect.
-  Add a new file for a new reference date instead.
+- A file is read when it is new and again when its contents change, but the **first** forecast
+  stored for each model, reference date, variable and duration is kept: an edit adds only what
+  is new, it does not replace what was stored. A new reference date can go in a new file or
+  be added to an existing one.
 - Only the repository registered for a `model_id` can submit as it, and a model id
   belongs to the first repository that registered it.
 - A model id containing `example` is a test model: it is processed like any
